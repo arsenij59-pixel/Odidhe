@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d5c73" />
+  <meta name="description" content="Азора — туристическое агентство в Минске. Премиальные туры, семейный отдых, авторские маршруты. Подбор тура за 5 минут." />
+  <title>Азора — путешествия, которые вдохновляют</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Азора — на главную">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M6 20l20-8-8 20-3-8-9-4z" fill="currentColor"/>
+        </svg>
+        <span>Азора</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#tours">Туры</a>
+        <a href="#destinations">Направления</a>
+        <a href="#advantages">О нас</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#blog">Блог</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+375291234567">+375 (29) 123-45-67</a>
+        <a class="btn btn--primary btn--sm" href="#contacts">Подобрать тур</a>
+        <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#tours">Туры</a>
+      <a href="#destinations">Направления</a>
+      <a href="#advantages">О нас</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#blog">Блог</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn--primary" href="#contacts">Подобрать тур</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow fade-line" style="--i:0">Туристическое агентство · Минск · с 2012 года</p>
+        <h1 class="hero__title">
+          <span class="fade-line" style="--i:1"><span>Откройте мир</span></span>
+          <span class="fade-line" style="--i:2"><span>без лишних забот</span></span>
+        </h1>
+        <p class="hero__lead fade-line" style="--i:3">
+          Авторские маршруты, семейный отдых и премиальные туры.
+          Подбираем путешествие под ваш бюджет и настроение — от заявки до возвращения домой.
+        </p>
+
+        <form class="search fade-line" style="--i:4" id="search-form" novalidate>
+          <div class="search__field">
+            <label for="sf-dest">Куда</label>
+            <select id="sf-dest" name="destination">
+              <option value="">Любое направление</option>
+              <option>Турция</option>
+              <option>Египет</option>
+              <option>Мальдивы</option>
+              <option>Италия</option>
+              <option>Таиланд</option>
+              <option>Греция</option>
+              <option>ОАЭ</option>
+              <option>Испания</option>
+            </select>
+          </div>
+          <div class="search__field">
+            <label for="sf-date">Когда</label>
+            <input type="date" id="sf-date" name="date" />
+          </div>
+          <div class="search__field">
+            <label for="sf-guests">Гостей</label>
+            <select id="sf-guests" name="guests">
+              <option>1 взрослый</option>
+              <option selected>2 взрослых</option>
+              <option>2 + 1 ребёнок</option>
+              <option>2 + 2 ребёнка</option>
+              <option>Группа 5+</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary btn--pulse">Найти тур</button>
+          <p class="search__hint" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Направления</p>
+          <h2 class="section__title">Популярные маршруты сезона</h2>
+          <p class="section__lead">Проверенные отели, прямые перелёты и гиды, которых мы знаем лично.</p>
+        </header>
+        <div class="dest-grid" id="destinations-grid"></div>
+      </div>
+    </section>
+
+    <!-- HOT OFFERS -->
+    <section class="section section--sand" id="hot">
+      <div class="container">
+        <div class="hot">
+          <div class="hot__text reveal">
+            <span class="badge badge--coral">Горячее предложение</span>
+            <h2 class="section__title">Мальдивы — 7 ночей<br/>по цене 5</h2>
+            <p class="section__lead">Вилы над водой, всё включено, прямой перелёт из Минска. Предложение действует ограниченное время.</p>
+            <div class="price price--lg">
+              <strong>5 500 BYN</strong>
+              <s>7 200 BYN</s>
+            </div>
+            <div class="countdown" data-countdown aria-label="До конца акции">
+              <div class="countdown__unit"><span data-cd="days">00</span><small>дн.</small></div>
+              <div class="countdown__unit"><span data-cd="hours">00</span><small>ч.</small></div>
+              <div class="countdown__unit"><span data-cd="minutes">00</span><small>мин.</small></div>
+              <div class="countdown__unit"><span data-cd="seconds">00</span><small>сек.</small></div>
+            </div>
+            <a class="btn btn--primary" href="#contacts">Забронировать</a>
+          </div>
+          <div class="hot__media reveal">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80&auto=format" alt="Мальдивы, вилы над водой" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOURS CATALOG -->
+    <section class="section" id="tours">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Каталог</p>
+          <h2 class="section__title">Туры под ваш запрос</h2>
+          <p class="section__lead">Цены указаны за человека в белорусских рублях (BYN) и включают перелёт и проживание.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Фильтры туров">
+          <div class="filters__types" id="filter-types"></div>
+          <label class="filters__budget">
+            <span>Бюджет:</span>
+            <select id="filter-budget">
+              <option value="all">любой</option>
+              <option value="low">до 2 500 BYN</option>
+              <option value="mid">2 500 — 3 500 BYN</option>
+              <option value="high">от 3 500 BYN</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tours-grid" id="tours-grid"></div>
+        <p class="tours-empty" id="tours-empty" hidden>По выбранным параметрам туров не найдено. Попробуйте изменить фильтры.</p>
+      </div>
+    </section>
+
+    <!-- ADVANTAGES -->
+    <section class="section section--sand" id="advantages">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Почему мы</p>
+          <h2 class="section__title">Спокойствие в каждой детали</h2>
+        </header>
+        <div class="adv-grid">
+          <article class="adv reveal" style="--i:0">
+            <svg class="adv__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <h3>Лицензия и гарантии</h3>
+            <p>Официальный туроператор, договор, финансовые гарантии и страховка на каждого путешественника.</p>
+          </article>
+          <article class="adv reveal" style="--i:1">
+            <svg class="adv__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3>Подбор за 5 минут</h3>
+            <p>Заявка — и персональный менеджер присылает 3 варианта под ваш бюджет уже через 5 минут.</p>
+          </article>
+          <article class="adv reveal" style="--i:2">
+            <svg class="adv__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>12 лет на рынке</h3>
+            <p>Более 14 000 клиентов вернулись к нам за вторым путешествием. Средний рейтинг — 4.9 из 5.</p>
+          </article>
+          <article class="adv reveal" style="--i:3">
+            <svg class="adv__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <h3>Поддержка 24/7</h3>
+            <p>На связи в любой точке мира: WhatsApp, Telegram и телефон — без ожидания и роботов.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Отзывы</p>
+          <h2 class="section__title">Нам доверяют путешествия</h2>
+          <p class="section__lead">Средняя оценка — 4.9 из 5 на основании 1 240 отзывов.</p>
+        </header>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="section section--sand" id="blog">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Гид</p>
+          <h2 class="section__title">Читайте перед поездкой</h2>
+        </header>
+        <div class="blog-grid" id="blog-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTS / CTA -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contact">
+          <div class="contact__info reveal">
+            <p class="eyebrow">Свяжитесь с нами</p>
+            <h2 class="section__title">Подберём тур под ваши даты и бюджет</h2>
+            <p class="section__lead">Оставьте заявку — менеджер перезвонит в течение 15 минут в рабочее время.</p>
+            <ul class="contact__list">
+              <li><span>Адрес</span>г. Минск, ул. Немига, 5, офис 312</li>
+              <li><span>Телефон</span><a href="tel:+375291234567">+375 (29) 123-45-67</a></li>
+              <li><span>E-mail</span><a href="mailto:hello@azora.by">hello@azora.by</a></li>
+              <li><span>Часы</span>Пн–Сб: 10:00 — 20:00</li>
+            </ul>
+            <div class="messengers">
+              <a class="chip" href="#" aria-label="Telegram">Telegram</a>
+              <a class="chip" href="#" aria-label="WhatsApp">WhatsApp</a>
+              <a class="chip" href="#" aria-label="Viber">Viber</a>
+            </div>
+          </div>
+
+          <form class="contact__form reveal" id="lead-form" novalidate>
+            <div class="field">
+              <label for="lf-name">Имя</label>
+              <input id="lf-name" name="name" type="text" required autocomplete="name" placeholder="Как к вам обращаться" />
+            </div>
+            <div class="field">
+              <label for="lf-phone">Телефон</label>
+              <input id="lf-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+375 (__) ___-__-__" />
+            </div>
+            <div class="field">
+              <label for="lf-dest">Направление</label>
+              <input id="lf-dest" name="destination" type="text" placeholder="Например, Мальдивы в феврале" />
+            </div>
+            <div class="field">
+              <label for="lf-comment">Комментарий</label>
+              <textarea id="lf-comment" name="comment" rows="3" placeholder="Пожелания по бюджету, датам, составу группы"></textarea>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" required />
+              <span>Согласен с <a href="#">политикой конфиденциальности</a></span>
+            </label>
+            <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
+            <p class="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="logo logo--light" href="#top">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 20l20-8-8 20-3-8-9-4z" fill="currentColor"/>
+          </svg>
+          <span>Азора</span>
+        </a>
+        <p>Путешествия, которые вдохновляют и остаются с вами.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <a href="#tours">Туры</a>
+        <a href="#destinations">Направления</a>
+        <a href="#advantages">О нас</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#blog">Блог</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="footer__legal">
+        <p>© 2025 ООО «Азора-Трэвел». УНП 123456789.</p>
+        <p><a href="#">Политика конфиденциальности</a> · <a href="#">Условия бронирования</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
